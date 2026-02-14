@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Langga ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blush: #f8c8dc;
+  --deep-red: #8b0000;
+  --white: #ffffff;
+  --gold: #d4af37;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom, var(--blush), var(--white));
+  color: #4a0000;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* Landing */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #ffd6e8, #f8c8dc);
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+  color: var(--deep-red);
+  text-shadow: 0 0 20px rgba(139,0,0,0.4);
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Sections */
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+  animation: fadeIn 2s ease-in-out;
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: var(--deep-red);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Reasons list */
+.reasons li {
+  list-style: none;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(255,255,255,0.7);
+  border-left: 4px solid var(--gold);
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideIn 1s forwards;
+}
+
+.reasons li:nth-child(n) {
+  animation-delay: calc(0.2s * var(--i));
+}
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.gallery div {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery div:hover img {
+  transform: scale(1.1);
+}
+
+.gallery span {
+  position: absolute;
+  bottom: 0;
+  background: rgba(139,0,0,0.7);
+  color: white;
+  width: 100%;
+  text-align: center;
+  padding: 5px;
+  font-size: 0.9rem;
+}
+
+/* Countdown */
+#countdown {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--deep-red);
+}
+
+/* Love Letter */
+.letter {
+  background: rgba(255,255,255,0.8);
+  padding: 20px;
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  line-height: 1.8;
+}
+
+/* Surprise button */
+button {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 25px;
+  border: none;
+  background: var(--deep-red);
+  color: white;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #a00000;
+}
+
+#surpriseMessage {
+  display: none;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--deep-red);
+  margin-top: 20px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Music toggle */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--gold);
+  color: white;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+@media(max-width: 768px){
+  .hero h1 { font-size: 2.5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="music-toggle" onclick="toggleMusic()">🎵</div>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_1c0c6a6d48.mp3" type="audio/mp3">
+</audio>
+
+<div class="hero">
+  <h1>Happy Valentine’s Day, My Langga ❤️</h1>
+  <p>
+    Thank you for choosing me every single day.  
+    For 3 beautiful years, we’ve grown, struggled, loved, and built something that only our hearts truly understand.
+  </p>
+</div>
+
+<section>
+  <h2>Our Story</h2>
+  <p>
+    From the very beginning, we were never perfect — but we were real.  
+    We faced misunderstandings, silent nights, and challenges that tested us deeply.  
+    Yet here we are, 3 years stronger, wiser, and more in love.  
+    Every tear, every laugh, every pain we endured became part of a love story that only you and I share.  
+    Langga, we didn’t just fall in love — we built it.
+  </p>
+</section>
+
+<section>
+  <h2>Reasons Why I Love You</h2>
+  <ul class="reasons">
+    <li style="--i:1">Your smile heals my worst days.</li>
+    <li style="--i:2">You stay even when things get hard.</li>
+    <li style="--i:3">Your voice feels like home.</li>
+    <li style="--i:4">You understand my silence.</li>
+    <li style="--i:5">You believe in me.</li>
+    <li style="--i:6">Your loyalty is unmatched.</li>
+    <li style="--i:7">You make ordinary days magical.</li>
+    <li style="--i:8">Your heart is pure and genuine.</li>
+    <li style="--i:9">You grow with me, not against me.</li>
+    <li style="--i:10">Because loving you feels right — always.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Memories Gallery</h2>
+  <div class="gallery">
+    <div><img src="https://via.placeholder.com/300x300" alt=""><span>Our First Date</span></div>
+    <div><img src="https://via.placeholder.com/300x300" alt=""><span>Late Night Talks</span></div>
+    <div><img src="https://via.placeholder.com/300x300" alt=""><span>Random Laughs</span></div>
+    <div><img src="https://via.placeholder.com/300x300" alt=""><span>Holding Hands</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Love Letter</h2>
+  <div class="letter">
+    My Langga,  
+    I promise to stand beside you not only in happiness but in hardship.  
+    When the world feels heavy, I will carry it with you.  
+    When doubts try to shake us, I will choose you louder.  
+    You are not just my partner — you are my safe place, my answered prayer, my forever home.  
+    No matter how many years pass, I will continue to choose you.  
+    Not because I have to — but because I want to.  
+    And I always will.
+  </div>
+</section>
+
+<section>
+  <h2>Countdown to Our Next Anniversary</h2>
+  <div id="countdown"></div>
+</section>
+
+<button onclick="showSurprise()">Click me, Langga 💌</button>
+<div id="surpriseMessage">You are my forever, my always, my once in a lifetime. ❤️</div>
+
+<script>
+// Floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 800);
+
+// Music toggle
+const music = document.getElementById("bgMusic");
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+// Countdown (Set your anniversary date here)
+const anniversary = new Date("2026-07-01T00:00:00").getTime();
+setInterval(function(){
+  const now = new Date().getTime();
+  const distance = anniversary - now;
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance % (1000*60))/1000);
+  document.getElementById("countdown").innerHTML =
+    days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+}, 1000);
+
+// Surprise
+function showSurprise(){
+  document.getElementById("surpriseMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
